@@ -7,6 +7,7 @@ The main goal of this project is to practice:
 - Working with databases (SQLite).  
 - Linking the backend (Flask) with the frontend.
 - Building a functional full-stack application.
+- alson CRUD operations
 
 ## Features
 - Add, update, and delete tasks.
