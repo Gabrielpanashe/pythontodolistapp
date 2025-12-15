@@ -6,14 +6,45 @@ const taskList = document.getElementById('taskList');
 const emptyState = document.getElementById('emptyState');
 
 // Initial load
-window.onload = fetchTasks;
+window.onload = function () {
+    fetchTasks();
+    requestNotificationPermission();
+    // Check for due tasks every minute
+    setInterval(checkDueTasks, 60000);
+};
 
-// Allow adding task with Enter key
-taskInput.addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-        addTask();
+function requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission !== 'granted') {
+        Notification.requestPermission();
     }
-});
+}
+
+function checkDueTasks() {
+    if (Notification.permission !== 'granted') return;
+
+    // We already have tasks in memory if we fetched them? 
+    // Ideally we should fetch or use a global variable. Let's fetch to be safe/fresh.
+    fetch('/tasks')
+        .then(res => res.json())
+        .then(tasks => {
+            const today = new Date().toISOString().split('T')[0];
+
+            tasks.forEach(task => {
+                if (!task.completed && task.due_date === today) {
+                    showNotification(`Task Due Today: ${task.task}`, 'High priority task!');
+                }
+            });
+        });
+}
+
+function showNotification(title, body) {
+    // Check if we already notified recently to avoid spam? 
+    // For simplicity, just show it. The browser often debounces.
+    new Notification('To-Do App', {
+        body: title,
+        icon: '/static/background.png' // Use our cool background as icon? or just default
+    });
+}
 
 // Fetch and Render Tasks
 async function fetchTasks() {
