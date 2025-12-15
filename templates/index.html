@@ -1,24 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Link any CSS file here -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
-<body>
-    <h1 style="text-align: center; font-family: Arial, sans-serif; color: #4CAF50; margin-top: 20px;">To-Do List</h1>
-    <div style="text-align: center; margin: 20px;">
-        <input type="text" id="taskInput" placeholder="Enter a task..." style="padding: 10px; width: 60%; border: 1px solid #ccc; border-radius: 5px; font-style: italic; color: #888;">
-        <button onclick="addTask()" style="padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Add Task</button>
-    </div>
-    <div style="width: 60%; margin: 20px auto; font-family: Arial, sans-serif; color: #333;">
-        <h2 style="text-align: left; color: #333; margin-bottom: 10px;">Your Tasks</h2>
-        <ul id="taskList" style="list-style-type: disc; padding-left: 20px; margin: 0;">
-        </ul>
-    </div>
-   
 
-    <script src="/static/script.js"></script> <!-- Link the JavaScript file -->
+<body>
+    <div class="background-glob"></div>
+    <div class="background-glob glob-2"></div>
+
+    <div class="container">
+        <header>
+            <h1>Tasks</h1>
+            <p class="subtitle">Stay organized and get things done.</p>
+        </header>
+
+        <div class="input-container">
+            <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off"
+                class="main-input">
+            <div class="meta-inputs">
+                <select id="priorityInput" class="priority-select">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <input type="date" id="dueDateInput" class="date-input">
+                <button onclick="addTask()" class="add-btn"><i class="fas fa-plus"></i> Add</button>
+            </div>
+        </div>
+
+        <div class="task-container">
+            <ul id="taskList">
+                <!-- Tasks will be injected here -->
+            </ul>
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <i class="fas fa-clipboard-list"></i>
+                <p>No tasks yet. Add one above!</p>
+            </div>
+        </div>
+
+        <footer>
+            <button onclick="clearTasks()" class="clear-btn">Clear All Tasks</button>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
+
 </html>
